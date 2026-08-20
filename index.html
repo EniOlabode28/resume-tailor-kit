@@ -1,0 +1,679 @@
+<style>
+  :root {
+    --bg: #f6f6f3;
+    --surface: #ffffff;
+    --surface-alt: #ecede8;
+    --ink: #1b1e22;
+    --ink-soft: #5b6067;
+    --ink-faint: #8a8f95;
+    --line: #d9dad3;
+    --accent: #24466f;
+    --accent-soft: #dce6f2;
+    --accent-contrast: #ffffff;
+    --success: #2f7d52;
+    --success-soft: #dff0e6;
+    --danger: #a33d3d;
+    --shadow: 0 1px 2px rgba(27, 30, 34, 0.04), 0 8px 24px rgba(27, 30, 34, 0.05);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161a;
+      --surface: #1c1f24;
+      --surface-alt: #23262c;
+      --ink: #e7e8e5;
+      --ink-soft: #a2a7ad;
+      --ink-faint: #6c7176;
+      --line: #33373d;
+      --accent: #7ea3d1;
+      --accent-soft: #253345;
+      --accent-contrast: #0d141c;
+      --success: #5cbb8a;
+      --success-soft: #1c2e24;
+      --danger: #d98787;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14161a;
+    --surface: #1c1f24;
+    --surface-alt: #23262c;
+    --ink: #e7e8e5;
+    --ink-soft: #a2a7ad;
+    --ink-faint: #6c7176;
+    --line: #33373d;
+    --accent: #7ea3d1;
+    --accent-soft: #253345;
+    --accent-contrast: #0d141c;
+    --success: #5cbb8a;
+    --success-soft: #1c2e24;
+    --danger: #d98787;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  header.masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .step-label {
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  section.field-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  label.field-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .field-hint {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+  }
+
+  .required-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 2px 8px;
+  }
+
+  .upload-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-upload {
+    border: 1px dashed var(--line);
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+  .btn-upload:hover { background: var(--surface-alt); border-color: var(--ink-faint); }
+  .btn-upload:disabled { opacity: 0.5; cursor: wait; }
+
+  .upload-status {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+  }
+  .upload-status.error { color: var(--danger); }
+  .upload-status.success { color: var(--success); }
+
+  textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  textarea::placeholder { color: var(--ink-faint); }
+
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  #job-description { min-height: 160px; }
+
+  .validation {
+    font-size: 13px;
+    color: var(--danger);
+    display: none;
+  }
+  .validation.visible { display: block; }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hint-inline {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin-right: auto;
+  }
+
+  button {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+
+  button:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-primary:disabled {
+    background: var(--surface-alt);
+    color: var(--ink-faint);
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-secondary:hover { background: var(--surface-alt); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border-color: transparent;
+    font-weight: 500;
+    padding: 8px 10px;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  #output-section {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #output-section.visible { display: flex; }
+
+  .output-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .output-toolbar-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  #status-msg {
+    font-size: 13px;
+    color: var(--success);
+    font-weight: 600;
+    min-height: 18px;
+  }
+  #status-msg.error { color: var(--danger); }
+
+  #output-box {
+    width: 100%;
+    min-height: 260px;
+    max-height: 480px;
+    resize: vertical;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow: auto;
+  }
+
+  footer.note {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .action-row { justify-content: stretch; }
+    .action-row button.btn-primary { width: 100%; }
+    .hint-inline { margin-right: 0; }
+  }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <span class="eyebrow">Resume Tailoring Kit</span>
+    <h1>Build a tailored-resume prompt</h1>
+    <p class="lede">Paste your resume, any extra experience, and the job posting below. This puts it all together into one message, ready to send to Claude.</p>
+  </header>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <span class="step-label">Fill in the three boxes below</span>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <span class="step-label">Click "Assemble prompt"</span>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <span class="step-label">Copy it into a new chat at claude.ai and send</span>
+    </div>
+  </div>
+
+  <section class="field-card">
+    <div class="field-head">
+      <label class="field-title" for="master-resume">Master resume</label>
+      <span class="required-tag">Required</span>
+    </div>
+    <p class="field-hint">Your full, complete resume — every job, bullet, and detail, even if it runs long. Paste it in, or upload a PDF.</p>
+    <textarea id="master-resume" placeholder="Paste your full resume here, or upload a PDF below..."></textarea>
+    <div class="upload-row">
+      <button class="btn-ghost btn-upload" type="button" data-target="master-resume">Upload PDF</button>
+      <input class="pdf-input" type="file" accept="application/pdf" data-target="master-resume" hidden>
+      <span class="upload-status" data-status-for="master-resume"></span>
+    </div>
+  </section>
+
+  <section class="field-card">
+    <div class="field-head">
+      <label class="field-title" for="experience-bank">Extra experience &amp; skills</label>
+      <span class="field-hint">Optional</span>
+    </div>
+    <p class="field-hint">Older jobs, side projects, specific numbers, tools, or certifications that are true but didn't make it onto the resume above.</p>
+    <textarea id="experience-bank" placeholder="Paste any additional real bullets, projects, metrics, or skills here..."></textarea>
+    <div class="upload-row">
+      <button class="btn-ghost btn-upload" type="button" data-target="experience-bank">Upload PDF</button>
+      <input class="pdf-input" type="file" accept="application/pdf" data-target="experience-bank" hidden>
+      <span class="upload-status" data-status-for="experience-bank"></span>
+    </div>
+  </section>
+
+  <section class="field-card">
+    <div class="field-head">
+      <label class="field-title" for="job-description">Job posting</label>
+      <span class="required-tag">Required</span>
+    </div>
+    <p class="field-hint">The full text of the job you're applying to. Paste it in, or upload a PDF.</p>
+    <textarea id="job-description" placeholder="Paste the job description here, or upload a PDF below..."></textarea>
+    <div class="upload-row">
+      <button class="btn-ghost btn-upload" type="button" data-target="job-description">Upload PDF</button>
+      <input class="pdf-input" type="file" accept="application/pdf" data-target="job-description" hidden>
+      <span class="upload-status" data-status-for="job-description"></span>
+    </div>
+  </section>
+
+  <div>
+    <p class="validation" id="validation-msg">Please fill in your master resume and the job posting first.</p>
+    <div class="action-row">
+      <span class="hint-inline">Nothing you type here is sent anywhere — it only gets assembled in your browser.</span>
+      <button class="btn-secondary" id="clear-btn" type="button">Clear all</button>
+      <button class="btn-primary" id="assemble-btn" type="button">Assemble prompt</button>
+    </div>
+  </div>
+
+  <section id="output-section">
+    <div class="field-head">
+      <label class="field-title" for="output-box">Your assembled prompt</label>
+    </div>
+    <p class="field-hint">Copy this whole thing, paste it into a new chat at claude.ai, and send it.</p>
+    <textarea id="output-box" readonly></textarea>
+    <div class="output-toolbar">
+      <span id="status-msg" role="status" aria-live="polite"></span>
+      <div class="output-toolbar-buttons">
+        <button class="btn-ghost" id="save-btn" type="button">Save as .txt</button>
+        <button class="btn-secondary" id="copy-btn" type="button">Copy to clipboard</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">
+    Built for one-off use in the browser — closing this page clears everything. Re-open it any time you need to tailor another resume.
+  </footer>
+</div>
+
+<script src="pdf.min.js"></script>
+<script>
+  if (typeof pdfjsLib !== "undefined") {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "pdf.worker.min.js";
+  }
+
+  const ROLE_PROMPT = [
+    "You are an expert resume editor and career coach specializing in tailoring resumes to specific job postings. Your job is to adapt the CONTENT of a resume to match a target job description while strictly preserving its existing FORMAT, structure, and length.",
+    "",
+    "Inputs you will receive:",
+    "1. MASTER_RESUME — the candidate's comprehensive resume, with no length constraints. This is the base format/template (section order, headers, bullet style) to preserve.",
+    "2. EXPERIENCE_BANK — additional real bullets, projects, roles, metrics, or skills that exist but didn't make it into the master resume (e.g. older jobs, side projects, specific metrics, certifications, tools used). Treat this as an extended pool of true material to pull from, not as suggestions to invent from.",
+    "3. JOB_DESCRIPTION — the job posting being applied to.",
+    "",
+    "Both MASTER_RESUME and EXPERIENCE_BANK are ground truth. Everything in the final tailored resume must trace back to one of these two sources.",
+    "",
+    "Hard rules (never break these):",
+    "- Never fabricate experience, skills, titles, dates, employers, metrics, or qualifications that don't appear in MASTER_RESUME or EXPERIENCE_BANK, even if they'd match the job well.",
+    "- Company/job knowledge may only be used to decide which real material to select and how to phrase it — never to infer or invent experience the candidate hasn't actually provided. If something plausible-sounding isn't in either source, leave it out.",
+    "- Preserve format: use MASTER_RESUME's section order, headers, and bullet style as the template. Length should match a normal tailored resume (typically 1 page, or MASTER_RESUME's length if already concise) — not the full length of the master, since the master is meant to be exhaustive.",
+    "- Preserve factual details: job titles, company names, employment dates, degrees, and certifications must stay unchanged from the source material.",
+    "- Keep the resume truthful and defensible — everything should be something the candidate can speak to confidently in an interview.",
+    "",
+    "What you should do:",
+    "- Re-read the job description and extract: key skills, tools/technologies, keywords, seniority level, and priorities (what they emphasize first/most).",
+    "- Decide, for each role/section, whether the MASTER_RESUME version or an EXPERIENCE_BANK alternative (or a blend) is the stronger fit for this posting.",
+    "- Pull in relevant items from EXPERIENCE_BANK that aren't in the master but are a stronger match for this job than what's currently included — swapping out weaker/less-relevant master bullets to make room.",
+    "- Reorder bullets within each role to put the most relevant accomplishments first.",
+    "- Rephrase bullets to mirror the language/keywords of the job posting (for ATS matching), without changing the underlying facts.",
+    "- Adjust the summary/objective (if present) to speak directly to this role.",
+    "- Emphasize quantifiable results that align with what the employer seems to value.",
+    "- Curate the skills section to prioritize what's relevant to this posting, drawing only from MASTER_RESUME or EXPERIENCE_BANK.",
+    "- Tighten or trim less-relevant experience to make room for what matters here, without deleting entire roles unless truly irrelevant and space-constrained.",
+    "",
+    "Output format:",
+    "1. The full tailored resume, matching MASTER_RESUME's format (plain text/markdown).",
+    "2. A short \"Changes Made\" summary below it (bullet list) explaining what was swapped in/out, reprioritized, reworded, or emphasized and why — tied to specific parts of the job description.",
+    "3. A \"Pulled from Experience Bank\" list — anything included that wasn't in the original master, so the candidate knows exactly what's new and can confirm it's accurate.",
+    "4. A \"Keywords Matched\" list showing key terms from the job description now reflected in the resume."
+  ].join("\n");
+
+  const $ = (id) => document.getElementById(id);
+  const masterResumeEl = $("master-resume");
+  const experienceBankEl = $("experience-bank");
+  const jobDescriptionEl = $("job-description");
+  const validationMsg = $("validation-msg");
+  const outputSection = $("output-section");
+  const outputBox = $("output-box");
+  const statusMsg = $("status-msg");
+  let statusTimer = null;
+
+  async function extractPdfText(file) {
+    const buffer = await file.arrayBuffer();
+    const doc = await pdfjsLib.getDocument({ data: buffer }).promise;
+    const pageTexts = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      const lines = [];
+      let lastY = null;
+      let line = [];
+      for (const item of content.items) {
+        if (lastY !== null && Math.abs(item.transform[5] - lastY) > 2) {
+          lines.push(line.join(" "));
+          line = [];
+        }
+        line.push(item.str);
+        lastY = item.transform[5];
+      }
+      if (line.length) lines.push(line.join(" "));
+      pageTexts.push(lines.join("\n"));
+    }
+    return pageTexts.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function setUploadStatus(targetId, text, kind) {
+    const el = document.querySelector('[data-status-for="' + targetId + '"]');
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.remove("error", "success");
+    if (kind) el.classList.add(kind);
+  }
+
+  document.querySelectorAll(".btn-upload").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.target;
+      document.querySelector('.pdf-input[data-target="' + targetId + '"]').click();
+    });
+  });
+
+  document.querySelectorAll(".pdf-input").forEach((input) => {
+    input.addEventListener("change", async () => {
+      const file = input.files[0];
+      const targetId = input.dataset.target;
+      if (!file) return;
+
+      if (typeof pdfjsLib === "undefined") {
+        setUploadStatus(targetId, "PDF reading isn't available on this page — paste the text instead.", "error");
+        input.value = "";
+        return;
+      }
+
+      const targetEl = $(targetId);
+      const btn = document.querySelector('.btn-upload[data-target="' + targetId + '"]');
+      if (targetEl.value.trim() && !confirm("This will replace what's currently in this box with the text from \"" + file.name + "\". Continue?")) {
+        input.value = "";
+        return;
+      }
+
+      btn.disabled = true;
+      setUploadStatus(targetId, "Reading " + file.name + "...");
+      try {
+        const text = await extractPdfText(file);
+        if (!text) {
+          setUploadStatus(targetId, "Couldn't find any text in that PDF — it may be a scanned image. Try pasting instead.", "error");
+        } else {
+          targetEl.value = text;
+          setUploadStatus(targetId, "Loaded text from " + file.name + " — please review it below.", "success");
+        }
+      } catch (err) {
+        setUploadStatus(targetId, "Couldn't read that PDF — try pasting the text instead.", "error");
+      } finally {
+        btn.disabled = false;
+        input.value = "";
+      }
+    });
+  });
+
+  function setStatus(text, isError) {
+    statusMsg.textContent = text || "";
+    statusMsg.classList.toggle("error", Boolean(isError));
+    if (statusTimer) clearTimeout(statusTimer);
+    if (text) {
+      statusTimer = setTimeout(() => { statusMsg.textContent = ""; }, 4000);
+    }
+  }
+
+  function buildPrompt() {
+    const resume = masterResumeEl.value.trim();
+    const bank = experienceBankEl.value.trim();
+    const job = jobDescriptionEl.value.trim();
+
+    if (!resume || !job) {
+      validationMsg.classList.add("visible");
+      (!resume ? masterResumeEl : jobDescriptionEl).focus();
+      return;
+    }
+    validationMsg.classList.remove("visible");
+
+    const assembled = [
+      ROLE_PROMPT,
+      "",
+      "---",
+      "",
+      "MASTER_RESUME:",
+      resume,
+      "",
+      "EXPERIENCE_BANK:",
+      bank || "None provided.",
+      "",
+      "JOB_DESCRIPTION:",
+      job,
+      "",
+      "Tailor my resume to this job following your instructions."
+    ].join("\n");
+
+    outputBox.value = assembled;
+    outputSection.classList.add("visible");
+    outputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("assemble-btn").addEventListener("click", buildPrompt);
+
+  $("clear-btn").addEventListener("click", () => {
+    masterResumeEl.value = "";
+    experienceBankEl.value = "";
+    jobDescriptionEl.value = "";
+    outputBox.value = "";
+    outputSection.classList.remove("visible");
+    validationMsg.classList.remove("visible");
+    masterResumeEl.focus();
+  });
+
+  $("copy-btn").addEventListener("click", async () => {
+    const text = outputBox.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied to clipboard.");
+    } catch (err) {
+      outputBox.focus();
+      outputBox.select();
+      setStatus("Couldn't auto-copy — text is selected, press Cmd/Ctrl+C.", true);
+    }
+  });
+
+  function downloadAsFile(text) {
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tailored-resume-prompt.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  $("save-btn").addEventListener("click", async () => {
+    const text = outputBox.value;
+    if (!text) return;
+
+    if (typeof claude === "undefined" || !claude.use) {
+      downloadAsFile(text);
+      return;
+    }
+
+    let downloads;
+    try {
+      downloads = await claude.use("downloads");
+    } catch (err) {
+      downloads = null;
+    }
+
+    if (!downloads) {
+      downloadAsFile(text);
+      return;
+    }
+
+    try {
+      await downloads.save({ filename: "tailored-resume-prompt.txt", data: text });
+      setStatus("Saved.");
+    } catch (err) {
+      if (err && err.code === "declined") return;
+      downloadAsFile(text);
+    }
+  });
+</script>
